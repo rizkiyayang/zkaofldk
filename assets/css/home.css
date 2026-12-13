@@ -172,14 +172,6 @@
   line-height: 0;
 }
 
-.header-icons a.youtube-social-link .social-youtube-mark {
-  display: block;
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
-  filter: invert(35%) sepia(80%) saturate(600%) hue-rotate(300deg);
-}
-
 /* Full-width YouTube action, retaining the former link-card proportions. */
 .youtube-channel-action {
   width: 100%;
@@ -195,14 +187,13 @@
   width: 100%;
   min-height: 76px;
   padding: 15px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 0;
   border-radius: 26px;
   background: #ff0033;
   color: #fff;
   text-decoration: none;
   box-shadow:
-    0 10px 24px rgba(255, 0, 51, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    0 10px 24px rgba(255, 0, 51, 0.22);
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.25s ease,
@@ -210,31 +201,19 @@
 }
 
 .youtube-play-mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid rgba(255, 255, 255, 0.62);
-  border-radius: 15px;
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.youtube-play-mark::before {
-  content: "";
-  width: 0;
-  height: 0;
-  margin-left: 3px;
-  border-top: 9px solid transparent;
-  border-bottom: 9px solid transparent;
-  border-left: 14px solid #fff;
+  display: block;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: #fff;
+  clip-path: polygon(20% 2%, 96% 50%, 20% 98%);
 }
 
 .youtube-icon-button:hover {
   transform: translateY(-2px);
   filter: brightness(1.04);
   box-shadow:
-    0 14px 28px rgba(255, 0, 51, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 14px 28px rgba(255, 0, 51, 0.28);
 }
 
 .youtube-icon-button:active {
