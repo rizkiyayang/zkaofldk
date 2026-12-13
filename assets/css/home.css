@@ -162,79 +162,186 @@
   }
 }
 
-/* YouTube links: theme-matched social icon and compact brand CTA. */
+
+/* YouTube social icon: same footprint and tint as the other header icons. */
 .header-icons a.youtube-social-link {
-  color: #b86b8f;
   text-decoration: none;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  line-height: 0;
 }
 
-.header-icons a.youtube-social-link i {
+.header-icons a.youtube-social-link .social-youtube-mark {
   display: block;
-  font-size: 20px;
-  line-height: 1;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
   filter: invert(35%) sepia(80%) saturate(600%) hue-rotate(300deg);
-  text-decoration: none;
 }
 
+/* Full-width YouTube action, retaining the former link-card proportions. */
 .youtube-channel-action {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  max-width: 420px;
   margin: 12px auto 16px;
 }
 
 .youtube-icon-button {
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(255, 0, 0, 0.14);
-  color: #ff0000;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 76px;
+  padding: 15px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 26px;
+  background: #ff0033;
+  color: #fff;
   text-decoration: none;
   box-shadow:
-    0 8px 18px rgba(255, 0, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 10px 24px rgba(255, 0, 51, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.25s ease,
-    border-color 0.25s ease;
+    filter 0.25s ease;
 }
 
-.youtube-icon-button i {
-  display: block;
-  color: #ff0000;
-  font-size: 36px;
-  line-height: 1;
+.youtube-play-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.youtube-play-mark::before {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 14px solid #fff;
 }
 
 .youtube-icon-button:hover {
-  transform: translateY(-2px) scale(1.04);
-  border-color: rgba(255, 0, 0, 0.26);
+  transform: translateY(-2px);
+  filter: brightness(1.04);
   box-shadow:
-    0 12px 24px rgba(255, 0, 0, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    0 14px 28px rgba(255, 0, 51, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .youtube-icon-button:active {
-  transform: scale(0.96);
+  transform: scale(0.985);
 }
 
 .youtube-icon-button:focus-visible {
-  outline: 3px solid rgba(255, 0, 0, 0.3);
+  outline: 3px solid rgba(255, 0, 51, 0.3);
+  outline-offset: 3px;
+}
+
+/* Discord join card sits directly below Donate Live. */
+.links a.discord-join-button {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 12px;
+  min-height: 96px;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #5865f2, #4752c4);
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+  box-shadow:
+    0 10px 24px rgba(88, 101, 242, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.discord-join-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.discord-join-icon img {
+  display: block;
+  width: 22px;
+  height: 22px;
+  filter: brightness(0) invert(1);
+}
+
+.discord-join-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.discord-join-copy .choice-title {
+  color: #fff;
+  text-align: left;
+  font-size: 17px;
+  text-shadow: none;
+}
+
+.discord-join-copy .choice-hint {
+  color: rgba(255, 255, 255, 0.88);
+  text-align: left;
+  text-shadow: none;
+}
+
+.discord-join-arrow {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 24px;
+  opacity: 0.9;
+}
+
+.links a.discord-join-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow:
+    0 14px 28px rgba(88, 101, 242, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.links a.discord-join-button:active {
+  transform: scale(0.985);
+}
+
+.links a.discord-join-button:focus-visible {
+  outline: 3px solid rgba(88, 101, 242, 0.32);
   outline-offset: 3px;
 }
 
 @media (max-width: 380px) {
-  .youtube-icon-button {
-    width: 54px;
-    height: 54px;
-    border-radius: 16px;
+  .links a.discord-join-button {
+    grid-template-columns: 40px minmax(0, 1fr) 20px;
+    gap: 10px;
+    padding: 12px 14px;
   }
 
-  .youtube-icon-button i {
-    font-size: 33px;
+  .discord-join-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
   }
 }
-
