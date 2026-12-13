@@ -172,155 +172,82 @@
   line-height: 0;
 }
 
-/* Full-width YouTube action, retaining the former link-card proportions. */
+/* Unified platform actions: flat brand colors, equal sizing, quiet motion. */
 .youtube-channel-action {
   width: 100%;
   max-width: 420px;
   margin: 12px auto 16px;
 }
 
-.youtube-icon-button {
+.youtube-icon-button,
+.links a.discord-join-button {
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   width: 100%;
-  min-height: 76px;
-  padding: 15px 16px;
+  min-height: 72px;
+  padding: 12px 16px;
   border: 0;
-  border-radius: 26px;
-  background: #ff0033;
+  border-radius: 22px;
   color: #fff;
   text-decoration: none;
-  box-shadow:
-    0 10px 24px rgba(255, 0, 51, 0.22);
-  transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.25s ease,
-    filter 0.25s ease;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(55, 28, 43, .10);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
 }
+
+.youtube-icon-button { background: #ff0033; }
+.links a.discord-join-button { background: #5865f2; }
 
 .youtube-play-mark {
   display: block;
-  width: 34px;
-  height: 34px;
-  border: 0;
-  background: #fff;
-  clip-path: polygon(20% 2%, 96% 50%, 20% 98%);
-}
-
-.youtube-icon-button:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.04);
-  box-shadow:
-    0 14px 28px rgba(255, 0, 51, 0.28);
-}
-
-.youtube-icon-button:active {
-  transform: scale(0.985);
-}
-
-.youtube-icon-button:focus-visible {
-  outline: 3px solid rgba(255, 0, 51, 0.3);
-  outline-offset: 3px;
-}
-
-/* Discord join card sits directly below Donate Live. */
-.links a.discord-join-button {
-  box-sizing: border-box;
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 22px;
-  align-items: center;
-  gap: 12px;
-  min-height: 96px;
-  padding: 14px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 20px;
-  background: linear-gradient(135deg, #5865f2, #4752c4);
-  color: #fff;
-  text-align: left;
-  text-decoration: none;
-  box-shadow:
-    0 10px 24px rgba(88, 101, 242, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.25s ease,
-    filter 0.25s ease;
+  width: 40px;
+  height: 40px;
+  flex: none;
 }
 
 .discord-join-icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 15px;
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.discord-join-icon img {
   display: block;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
+  flex: none;
   filter: brightness(0) invert(1);
 }
 
-.discord-join-copy {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.discord-join-copy .choice-title {
-  color: #fff;
-  text-align: left;
+.discord-join-title {
   font-size: 17px;
-  text-shadow: none;
+  line-height: 1.2;
+  font-weight: 700;
+  color: inherit;
 }
 
-.discord-join-copy .choice-hint {
-  color: rgba(255, 255, 255, 0.88);
-  text-align: left;
-  text-shadow: none;
+.youtube-icon-button::after,
+.links a.discord-join-button::after { content: none; }
+
+@media (hover: hover) {
+  .youtube-icon-button:hover,
+  .links a.discord-join-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(55, 28, 43, .15);
+    filter: brightness(1.03);
+  }
 }
 
-.discord-join-arrow {
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font-size: 24px;
-  opacity: 0.9;
-}
+.links a.discord-join-button:hover img { transform: none; }
+.youtube-icon-button:active,
+.links a.discord-join-button:active { transform: scale(.985); opacity: 1; }
+.links a.discord-join-button.release { animation: none; }
 
-.links a.discord-join-button:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.04);
-  box-shadow:
-    0 14px 28px rgba(88, 101, 242, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.links a.discord-join-button:active {
-  transform: scale(0.985);
-}
-
+.youtube-icon-button:focus-visible,
 .links a.discord-join-button:focus-visible {
-  outline: 3px solid rgba(88, 101, 242, 0.32);
+  outline: 3px solid #773752;
   outline-offset: 3px;
 }
 
-@media (max-width: 380px) {
-  .links a.discord-join-button {
-    grid-template-columns: 40px minmax(0, 1fr) 20px;
-    gap: 10px;
-    padding: 12px 14px;
-  }
-
-  .discord-join-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 14px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .youtube-icon-button, .links a.discord-join-button { transition: none; }
+  .youtube-icon-button:hover, .links a.discord-join-button:hover,
+  .youtube-icon-button:active, .links a.discord-join-button:active { transform: none; }
 }
