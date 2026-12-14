@@ -1,4 +1,4 @@
-import { jajanCollections } from "/data/jajan-products.js?v=20260619-jajansimple1";
+import { jajanCollections } from "/data/jajan-products.js?v=20261214-minimal1";
 
 function createPicture(image, index) {
   const picture = document.createElement("picture");
@@ -20,7 +20,7 @@ function createPicture(image, index) {
   const img = document.createElement("img");
   img.src = image.fallback || image.webp || image.avif;
   img.alt = image.alt || "";
-  img.loading = index < 2 ? "eager" : "lazy";
+  img.loading = index === 0 ? "eager" : "lazy";
   img.decoding = "async";
   img.fetchPriority = index === 0 ? "high" : "auto";
   img.style.objectPosition = image.objectPosition || "center";
@@ -35,18 +35,15 @@ function createShopHint(isAffiliate) {
   const action = document.createElement("div");
   action.className = "snack-card-action";
 
-  const shopIcon = document.createElement("i");
-  shopIcon.className = "ri-shopping-bag-3-line";
-  shopIcon.setAttribute("aria-hidden", "true");
-
   const label = document.createElement("span");
   label.textContent = isAffiliate ? "Lihat di Shopee" : "Lihat produk";
 
-  const arrow = document.createElement("i");
-  arrow.className = "ri-arrow-right-up-line snack-card-arrow";
+  const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  arrow.setAttribute("class", "snack-card-arrow");
+  arrow.setAttribute("viewBox", "0 0 20 20");
   arrow.setAttribute("aria-hidden", "true");
-
-  action.append(shopIcon, label, arrow);
+  arrow.innerHTML = '<path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>';
+  action.append(label, arrow);
   return action;
 }
 
