@@ -1,4 +1,4 @@
-/* Jajan page — shared Cokelat Manis visual language. */
+/* Jajan page — reuses the homepage recommendation card design. */
 body {
   display: flex;
   align-items: flex-start;
@@ -40,7 +40,7 @@ body {
 }
 
 .back-link:focus-visible,
-.snack-card:focus-visible {
+.jajan-page .affiliate-card:focus-visible {
   outline: 3px solid rgba(255, 59, 107, .4);
   outline-offset: 3px;
 }
@@ -82,134 +82,64 @@ body {
   line-height: 1.2;
 }
 
+/* Same affiliate-card components as the homepage, arranged in a tidy grid. */
 .snack-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
   gap: 13px;
 }
 
-.snack-card {
-  position: relative;
+.jajan-page .affiliate-card {
   display: flex;
-  min-width: 0;
-  flex-direction: column;
-  overflow: hidden;
-  color: inherit;
-  text-align: left;
-  text-decoration: none;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, .97),
-    rgba(255, 242, 248, .96)
-  );
-  border: 1px solid rgba(255, 95, 162, .14);
-  border-radius: 26px;
-  box-shadow:
-    0 10px 24px rgba(255, 95, 162, .10),
-    inset 0 1px 0 rgba(255, 255, 255, .82);
-  transition:
-    transform .28s cubic-bezier(.22, 1, .36, 1),
-    box-shadow .28s ease,
-    border-color .28s ease;
-}
-
-.snack-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 95, 162, .24);
-  box-shadow:
-    0 16px 30px rgba(255, 95, 162, .15),
-    inset 0 1px 0 rgba(255, 255, 255, .9);
-}
-
-.snack-image {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  min-width: 0;
+  max-width: none;
+  min-height: 100%;
+  flex: 1 1 auto;
+  flex-direction: column;
+  box-sizing: border-box;
   overflow: hidden;
-  background: #fff3f8;
+  border-radius: 24px;
 }
 
-.snack-image picture,
-.snack-image img {
+.jajan-page .affiliate-image-wrap {
+  width: 100%;
+  height: clamp(156px, 42vw, 190px);
+  flex: 0 0 auto;
+  border-radius: 24px 24px 0 0;
+}
+
+.jajan-page .affiliate-image-wrap picture,
+.jajan-page .affiliate-image-wrap img {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.snack-image img {
+.jajan-page .affiliate-image-wrap img {
   object-fit: cover;
-  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
 }
 
-.snack-card:hover .snack-image img {
-  transform: scale(1.035);
+.jajan-page .affiliate-info {
+  min-height: 108px;
+  flex: 1 1 auto;
+  padding: 14px 14px 16px;
+  box-sizing: border-box;
 }
 
-.snack-content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 14px;
+.jajan-page .affiliate-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
-.snack-content h3 {
-  margin: 0;
-  color: #4a2233;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.25;
-}
-
-.snack-content p {
-  min-height: 38px;
-  margin: 6px 0 13px;
-  color: #8a4b64;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.snack-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: auto;
-  padding: 8px 11px;
-  border-radius: 999px;
-  background: #fff0f6;
-  color: #d94386;
-  font-size: 11px;
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.snack-card:first-child {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(190px, .92fr);
-}
-
-.snack-card:first-child .snack-image {
-  aspect-ratio: 4 / 3;
-  height: 100%;
-}
-
-.snack-card:first-child .snack-content {
-  justify-content: center;
-  padding: 20px;
-}
-
-.snack-card:first-child .snack-content h3 {
-  font-size: 22px;
-}
-
-.snack-card:first-child .snack-content p {
-  min-height: 0;
-  font-size: 13px;
-}
-
-.snack-card:first-child .snack-action {
-  background: #ffe4f0;
-  font-size: 12px;
+.jajan-page .affiliate-sub {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 .affiliate-note {
@@ -234,20 +164,17 @@ body {
     padding: 20px 22px 34px;
   }
 
-  .snack-card:first-child {
-    display: block;
+  .snack-grid {
+    gap: 12px;
   }
 
-  .snack-card:first-child .snack-image {
-    aspect-ratio: 16 / 10;
+  .jajan-page .affiliate-image-wrap {
+    height: clamp(156px, 42vw, 190px);
   }
 
-  .snack-card:first-child .snack-content {
-    padding: 16px;
-  }
-
-  .snack-card:first-child .snack-content h3 {
-    font-size: 19px;
+  .jajan-page .affiliate-info {
+    min-height: 104px;
+    padding: 12px 12px 14px;
   }
 }
 
@@ -284,61 +211,23 @@ body {
     margin-bottom: 20px;
   }
 
-  .snack-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .snack-card:first-child {
-    grid-column: auto;
-  }
-
-  .snack-card:not(:first-child) {
-    display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    min-height: 132px;
-  }
-
-  .snack-card:not(:first-child) .snack-image {
-    height: 100%;
-    min-height: 132px;
-    aspect-ratio: auto;
-  }
-
-  .snack-card:not(:first-child) .snack-content {
-    justify-content: center;
-    padding: 12px;
-  }
-
-  .snack-card:not(:first-child) .snack-content h3 {
-    font-size: 15px;
-  }
-
-  .snack-card:not(:first-child) .snack-content p {
-    min-height: 0;
-    margin: 5px 0 9px;
-    font-size: 11px;
-  }
-
-  .snack-card:not(:first-child) .snack-action {
-    padding: 7px 9px;
-    font-size: 10px;
-  }
-
   .jajan-section-heading h2 {
     font-size: 18px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .back-link,
-  .snack-card,
-  .snack-image img {
-    transition: none;
+@media (max-width: 340px) {
+  .snack-grid {
+    grid-template-columns: 1fr;
   }
 
-  .snack-card:hover,
-  .snack-card:hover .snack-image img {
-    transform: none;
+  .jajan-page .affiliate-image-wrap {
+    height: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-link {
+    transition: none;
   }
 }
