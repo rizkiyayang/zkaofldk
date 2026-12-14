@@ -5,12 +5,11 @@ export const jajanCollections = {
       description: "Keripik gurih pedas yang cocok buat nemenin scroll atau mabar.",
       url: "https://s.shopee.co.id/50WnrQMwQy",
       image: {
-        avif: "/jajan/img/molreng.avif",
         webp: "/jajan/img/molreng.webp",
         fallback: "/jajan/img/molreng.png",
         width: 800,
         height: 800,
-        alt: "Molreng"
+        alt: "Keripik molreng pedas dalam mangkuk kayu"
       },
       affiliate: true,
       journey: false
@@ -23,7 +22,7 @@ export const jajanCollections = {
         fallback: "/jajan/img/miegulung.jpg",
         width: 800,
         height: 800,
-        alt: "Mie Gulung"
+        alt: "Mie gulung berbumbu di atas piring"
       },
       affiliate: true,
       journey: false
@@ -36,7 +35,7 @@ export const jajanCollections = {
         fallback: "/jajan/img/basreng.jpg",
         width: 800,
         height: 800,
-        alt: "Basreng"
+        alt: "Basreng pedas berbumbu"
       },
       affiliate: true,
       journey: false
@@ -49,7 +48,7 @@ export const jajanCollections = {
         fallback: "/jajan/img/mielidi.jpg",
         width: 800,
         height: 800,
-        alt: "Mie Lidi"
+        alt: "Mie lidi pedas dalam wadah"
       },
       affiliate: true,
       journey: false
