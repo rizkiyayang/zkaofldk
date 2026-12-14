@@ -325,3 +325,10 @@
   .youtube-icon-button:active,
   .links a.discord-join-button:active { transform: none; }
 }
+
+/* Lita reviews blend into the page background; preserve original spacing and scroll. */
+.merged-links .testimonial {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
