@@ -3,50 +3,136 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffe4f1" />
     <title>Jajanan Favorit • COKELAT MANIS</title>
     <meta
       name="description"
       content="Jajanan favorit Cokelat Manis: molreng, basreng, mie gulung, dan mie lidi."
     />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
     <link rel="icon" type="image/jpeg" href="/img/icon.jpg" />
-    <link rel="stylesheet" href="/assets/css/base.css?v=20260619-jajansimple1" />
-    <link rel="stylesheet" href="/assets/css/jajan.css?v=20260619-jajansimple1" />
+    <link rel="stylesheet" href="/assets/css/base.css?v=20260619-livefix3" />
+    <link rel="stylesheet" href="/assets/css/components.css?v=20260619-livefix3" />
+    <link rel="stylesheet" href="/assets/css/jajan.css?v=20261214-home-match1" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css"
+    />
   </head>
   <body>
-    <main class="jajan-page">
+    <main class="container jajan-page">
       <a class="back-link" href="/" aria-label="Kembali ke halaman utama">
-        <span aria-hidden="true">←</span>
-        <span>Kembali</span>
+        <i class="ri-arrow-left-line" aria-hidden="true"></i>
+        <span>Beranda</span>
       </a>
 
-      <header class="jajan-header">
-        <picture>
-          <source srcset="/img/icon.avif" type="image/avif" />
-          <source srcset="/img/icon.webp" type="image/webp" />
-          <img
-            src="/img/icon.jpg"
-            alt="Cokelat Manis"
-            width="96"
-            height="96"
-            loading="eager"
-            decoding="async"
-          />
-        </picture>
-        <div>
-          <p class="eyebrow">COKELAT MANIS</p>
-          <h1>Jajanan Favorit</h1>
-          <p class="intro">Cemilan yang enak buat nemenin main dan rebahan.</p>
+      <header class="header-glass">
+        <div class="avatar-wrap">
+          <picture>
+            <source srcset="/img/icon.avif" type="image/avif" />
+            <source srcset="/img/icon.webp" type="image/webp" />
+            <img
+              class="profile-avatar"
+              src="/img/icon.jpg"
+              alt="COKELAT MANIS"
+              width="320"
+              height="320"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
+        </div>
+
+        <div class="profile-right">
+          <div class="header-top">
+            <div class="header-title">
+              <h1>COKELAT MANIS</h1>
+              <span class="username">@zkaofldk</span>
+            </div>
+            <nav class="header-icons" aria-label="Media sosial Cokelat Manis">
+              <a href="https://www.instagram.com/zkaofldk" aria-label="Instagram">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg"
+                  alt=""
+                  width="20"
+                  height="20"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a href="https://www.tiktok.com/@zkaofldk" aria-label="TikTok">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/tiktok.svg"
+                  alt=""
+                  width="20"
+                  height="20"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a href="https://www.youtube.com/@zkaofldk" aria-label="YouTube">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg"
+                  alt=""
+                  width="20"
+                  height="20"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a href="https://discord.gg/QeHBJnNekY" aria-label="Discord">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/discord.svg"
+                  alt=""
+                  width="20"
+                  height="20"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </nav>
+          </div>
         </div>
       </header>
 
-      <section aria-labelledby="produk-jajan">
-        <h2 id="produk-jajan">Pilih jajanan</h2>
+      <p class="profile-bio profile-bio-full jajan-bio">
+        Cemilan favorit buat nemenin main, live, dan rebahan.
+      </p>
+
+      <section class="jajan-section" aria-labelledby="produk-jajan">
+        <div class="jajan-section-heading">
+          <div>
+            <p class="jajan-eyebrow">CEMILAN PILIHAN</p>
+            <h2 id="produk-jajan">Jajanan Favorit</h2>
+          </div>
+        </div>
         <div class="snack-grid" id="jajanGrid" aria-live="polite"></div>
       </section>
 
       <p class="affiliate-note">
         Beberapa tautan merupakan affiliate link. Harga yang kamu bayar tetap sama.
       </p>
+
+      <footer aria-label="Copyright" class="site-footer">
+        <picture>
+          <source srcset="/img/icon.avif" type="image/avif" />
+          <source srcset="/img/icon.webp" type="image/webp" />
+          <img
+            src="/img/icon.jpg"
+            alt="COKELAT MANIS"
+            width="320"
+            height="320"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <div>
+          <strong>COKELAT MANIS</strong>
+          <span>&copy; 2026 @zkaofldk</span>
+        </div>
+      </footer>
     </main>
 
     <script type="module" src="/assets/js/jajan.js?v=20260619-jajansimple1"></script>
