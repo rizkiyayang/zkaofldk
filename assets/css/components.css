@@ -1861,26 +1861,3 @@ picture {
     transition-duration: 0.01ms !important;
   }
 }
-
-/* Existing Lita review feed, positioned below the Mabar lewat Lita link. */
-.merged-links .lita-testimonial-item {
-  margin: -5px 0 12px;
-}
-
-.merged-links .lita-testimonial-item .testimonial {
-  margin-top: 0;
-  max-height: 120px;
-  padding: 12px 14px;
-  border: 1px solid rgba(255, 95, 162, 0.12);
-  border-radius: 18px;
-  background: rgba(255, 240, 246, 0.94);
-  box-shadow: 0 5px 16px rgba(90, 42, 60, 0.045);
-}
-
-.merged-links .lita-testimonial-item .testimonial-list {
-  margin-top: 0;
-}
-
-.merged-links li:nth-child(6) {
-  animation-delay: 0.82s;
-}
