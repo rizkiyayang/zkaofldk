@@ -1,6 +1,6 @@
 import { jajanCollections } from "/data/jajan-products.js?v=20260619-jajansimple1";
 
-function createPicture(image) {
+function createPicture(image, index) {
   const picture = document.createElement("picture");
 
   if (image.avif) {
@@ -20,13 +20,34 @@ function createPicture(image) {
   const img = document.createElement("img");
   img.src = image.fallback || image.webp || image.avif;
   img.alt = image.alt || "";
-  img.loading = "lazy";
+  img.loading = index < 2 ? "eager" : "lazy";
   img.decoding = "async";
+  img.fetchPriority = index === 0 ? "high" : "auto";
+  img.style.objectPosition = image.objectPosition || "center";
   if (image.width) img.width = image.width;
   if (image.height) img.height = image.height;
   picture.appendChild(img);
 
   return picture;
+}
+
+function createShopHint(isAffiliate) {
+  const action = document.createElement("div");
+  action.className = "snack-card-action";
+
+  const shopIcon = document.createElement("i");
+  shopIcon.className = "ri-shopping-bag-3-line";
+  shopIcon.setAttribute("aria-hidden", "true");
+
+  const label = document.createElement("span");
+  label.textContent = isAffiliate ? "Lihat di Shopee" : "Lihat produk";
+
+  const arrow = document.createElement("i");
+  arrow.className = "ri-arrow-right-up-line snack-card-arrow";
+  arrow.setAttribute("aria-hidden", "true");
+
+  action.append(shopIcon, label, arrow);
+  return action;
 }
 
 function renderJajanan() {
@@ -35,7 +56,7 @@ function renderJajanan() {
 
   const fragment = document.createDocumentFragment();
 
-  jajanCollections.jajanFavorites.forEach((item) => {
+  jajanCollections.jajanFavorites.forEach((item, index) => {
     const card = document.createElement("a");
     card.className = "affiliate-card snack-card";
     card.href = item.url;
@@ -43,11 +64,16 @@ function renderJajanan() {
     card.rel = item.affiliate
       ? "noopener noreferrer sponsored"
       : "noopener noreferrer";
-    card.setAttribute("aria-label", `${item.name}. ${item.description}`);
+    card.setAttribute(
+      "aria-label",
+      item.affiliate
+        ? `Lihat ${item.name} di Shopee. ${item.description}`
+        : `${item.name}. ${item.description}`
+    );
 
     const imageWrap = document.createElement("div");
     imageWrap.className = "affiliate-image-wrap";
-    imageWrap.appendChild(createPicture(item.image));
+    imageWrap.appendChild(createPicture(item.image, index));
 
     const info = document.createElement("div");
     info.className = "affiliate-info";
@@ -60,7 +86,7 @@ function renderJajanan() {
     description.className = "affiliate-sub";
     description.textContent = item.description;
 
-    info.append(name, description);
+    info.append(name, description, createShopHint(item.affiliate));
     card.append(imageWrap, info);
     fragment.appendChild(card);
   });
