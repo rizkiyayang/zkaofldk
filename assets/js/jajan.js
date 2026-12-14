@@ -35,32 +35,33 @@ function renderJajanan() {
 
   const fragment = document.createDocumentFragment();
 
-  jajanCollections.jajanFavorites.forEach((item, index) => {
+  jajanCollections.jajanFavorites.forEach((item) => {
     const card = document.createElement("a");
-    card.className = "snack-card";
+    card.className = "affiliate-card snack-card";
     card.href = item.url;
     card.target = "_blank";
-    card.rel = "noopener noreferrer sponsored";
+    card.rel = item.affiliate
+      ? "noopener noreferrer sponsored"
+      : "noopener noreferrer";
+    card.setAttribute("aria-label", `${item.name}. ${item.description}`);
 
     const imageWrap = document.createElement("div");
-    imageWrap.className = "snack-image";
+    imageWrap.className = "affiliate-image-wrap";
     imageWrap.appendChild(createPicture(item.image));
 
-    const content = document.createElement("div");
-    content.className = "snack-content";
+    const info = document.createElement("div");
+    info.className = "affiliate-info";
 
-    const title = document.createElement("h3");
-    title.textContent = item.name;
+    const name = document.createElement("div");
+    name.className = "affiliate-name";
+    name.textContent = item.name;
 
-    const description = document.createElement("p");
+    const description = document.createElement("div");
+    description.className = "affiliate-sub";
     description.textContent = item.description;
 
-    const action = document.createElement("span");
-    action.className = "snack-action";
-    action.textContent = index === 0 ? "Lihat Molreng di Shopee →" : "Lihat di Shopee →";
-
-    content.append(title, description, action);
-    card.append(imageWrap, content);
+    info.append(name, description);
+    card.append(imageWrap, info);
     fragment.appendChild(card);
   });
 
